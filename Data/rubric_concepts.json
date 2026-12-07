@@ -1,0 +1,176 @@
+{
+  "_note": "Configuration for the offline HEURISTIC baseline grader only (Questions 1 and 3). Each criterion lists rubric aspects as case-insensitive regexes matched per sentence. The heuristic cannot judge depth or correctness, so every score it produces is a provisional proposal; use --grader llm for real grading. Question 2 is graded deterministically and does not use this file. 'min_supporting_sentences' (optional, per criterion) requires full coverage to rest on at least that many distinct sentences.",
+  "criteria": {
+    "Q1C1": {
+      "concepts": [
+        {
+          "name": "delivery speed",
+          "pattern": "quick|fast|speed|prompt|response time|lead time|deliver"
+        },
+        {
+          "name": "customer service",
+          "pattern": "customer|service level|satisf|requirement"
+        },
+        {
+          "name": "ability to respond to demand",
+          "pattern": "demand|requirements|needs|expectation|\\brespond"
+        }
+      ]
+    },
+    "Q1C2": {
+      "concepts": [
+        {
+          "name": "inventory cost",
+          "pattern": "inventor|stock"
+        },
+        {
+          "name": "facility cost",
+          "pattern": "facilit|warehouse|overhead|fixed cost"
+        },
+        {
+          "name": "transportation cost",
+          "pattern": "transport|freight|shipping|delivery cost"
+        },
+        {
+          "name": "operating cost",
+          "pattern": "operat|labou?r|running cost|overhead"
+        }
+      ]
+    },
+    "Q1C3": {
+      "concepts": [
+        {
+          "name": "more warehouses improve responsiveness",
+          "pattern": "(?=.*(warehouse|facilit|location|inventory))(?=.*(closer|proximity|faster|quick|responsive|near))"
+        },
+        {
+          "name": "more warehouses raise facility/inventory cost",
+          "pattern": "(?=.*(facilit|warehouse|inventor))(?=.*(cost|expens|invest|overhead|operat|maintain))"
+        },
+        {
+          "name": "loss of economies of scale / pooling",
+          "pattern": "economies of scale|pooling|duplicat|fragment|reduce.*scale"
+        }
+      ]
+    },
+    "Q1C4": {
+      "anchor": "for example|for instance|e\\.g\\.|such as",
+      "concepts": [
+        {
+          "name": "business example given",
+          "type": "anchor_present"
+        },
+        {
+          "name": "link to responsiveness",
+          "pattern": "fast|quick|responsive|deliver|speed|closer"
+        },
+        {
+          "name": "link to cost",
+          "pattern": "cost|invest|expens|capital|overhead|spend"
+        }
+      ]
+    },
+    "Q3C1": {
+      "concepts": [
+        {
+          "name": "transportation / freight / distance",
+          "pattern": "transport|freight|shipping|distance|logistics"
+        },
+        {
+          "name": "centralized vs regional contrast",
+          "pattern": "(?=.*(central|single|one warehouse|regional|local|hub))(?=.*(transport|freight|shipping|distance|delivery))"
+        }
+      ],
+      "min_supporting_sentences": 2
+    },
+    "Q3C2": {
+      "concepts": [
+        {
+          "name": "inventory / stock",
+          "pattern": "inventor|stock|holding"
+        },
+        {
+          "name": "multi-location inventory or pooling effect",
+          "pattern": "pool|safety stock|duplicat|multiple (locations|warehouses)|three (locations|warehouses)|each (location|warehouse)|excess"
+        }
+      ],
+      "min_supporting_sentences": 2
+    },
+    "Q3C3": {
+      "concepts": [
+        {
+          "name": "delivery time / speed",
+          "pattern": "delivery time|faster|fast|speed|responsiv|lead time|quick"
+        },
+        {
+          "name": "customer service / competition",
+          "pattern": "customer|competitor|service"
+        }
+      ],
+      "min_supporting_sentences": 2
+    },
+    "Q3C4": {
+      "concepts": [
+        {
+          "name": "demand variability",
+          "pattern": "variab|fluctuat|uncertain|volatil|seasonal|unpredict|\\bvary"
+        },
+        {
+          "name": "regional demand pattern",
+          "pattern": "(?=.*demand)(?=.*(region|zone|city|market|location|area|local))"
+        }
+      ],
+      "min_supporting_sentences": 2
+    },
+    "Q3C5": {
+      "concepts": [
+        {
+          "name": "scalability / expansion / flexibility",
+          "pattern": "scal|expan|grow|flexib|future"
+        },
+        {
+          "name": "how capacity is added or adjusted",
+          "pattern": "add|adjust|increase|modular|gradual|capacity"
+        }
+      ],
+      "min_supporting_sentences": 2
+    },
+    "Q3C6": {
+      "concepts": [
+        {
+          "name": "clear recommendation",
+          "pattern": "recommend|propose|suggest|should (choose|adopt|go with|select)|opt for|go with"
+        },
+        {
+          "name": "several relevant factors considered",
+          "type": "factor_count",
+          "min": 3
+        },
+        {
+          "name": "reasoned justification (causal connectives)",
+          "pattern": "because|therefore|since|due to|so that|as a result|however|while"
+        },
+        {
+          "name": "developed argument (at least 4 sentences)",
+          "type": "sentence_count",
+          "min": 4
+        }
+      ]
+    }
+  },
+  "factors": {
+    "transportation": "transport|freight|shipping|distance",
+    "inventory": "inventor|safety stock|stock",
+    "responsiveness": "responsiv|delivery time|faster|speed|lead time|delivery",
+    "demand variability": "variab|fluctuat|demand pattern|high-demand|low-demand",
+    "scalability": "scal|expan|grow|flexib"
+  },
+  "recommendation": {
+    "verbs": "recommend|propose|suggest|should (choose|adopt|go with|select)|opt for|go with",
+    "unlisted": "hybrid|combination|combine|mix of|neither|hub-and-spoke|hub and spoke|both centralized and regional",
+    "options": {
+      "A": "option a|centrali[sz]ed",
+      "B": "option b|regional"
+    }
+  }
+}

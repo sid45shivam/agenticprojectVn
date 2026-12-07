@@ -1,0 +1,15 @@
+# Core Vector Database and Embeddings
+chromadb>=0.4.22
+sentence-transformers>=2.2.2
+onnxruntime>=1.16.0
+tokenizers>=0.15.0
+
+# Document Parsers
+pypdf>=4.0.0
+
+# Numerical & Verification Support
+numpy>=1.24.0
+
+# Optional: LLM grader (workflow_orchestrator.py --grader llm). Install the one you use.
+# anthropic>=0.40.0
+# openai>=1.0.0
